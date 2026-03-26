@@ -1,0 +1,147 @@
+.about-section {
+  background: #000;
+  padding: var(--space-4xl) 0;
+  position: relative;
+}
+.about-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.about-section__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Content */
+.about-section__title {
+  margin-bottom: 28px;
+}
+.about-section__para {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: 16px;
+}
+
+/* Values */
+.about-section__values {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 28px 0 36px;
+}
+.about-section__value {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+.about-section__value strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.about-section__value-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--electric);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* CTA */
+.about-section__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-sm);
+}
+
+/* Code Card */
+.about-section__code-card {
+  background: var(--card);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.about-section__code-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.about-section__code-header span:not(.about-section__code-file) {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+.about-section__code-file {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-left: auto;
+}
+.about-section__code-body {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-section__code-line {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.ck  { color: var(--electric); }
+.cv  { color: var(--gold); }
+.cv--green { color: #22c55e; }
+
+/* Stat Grid */
+.about-section__stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.about-section__stat {
+  background: var(--card);
+  border: 1px solid;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.about-section__stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.about-section__stat-value {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.about-section__stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-section__grid { grid-template-columns: 1fr; gap: 48px; }
+}
