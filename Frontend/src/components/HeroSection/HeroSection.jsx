@@ -1,278 +1,339 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import InfiniteMenu from '../InfiniteMenu/InfiniteMenu';
+import SoftAurora from '../SoftAurora/SoftAurora';
 import './HeroSection.css';
-// Replace with your actual screenshot/image paths
-import showcaseImageMain from '../../assets/3Uiplaceholder.png'; 
+import showcaseImageMain from '../../assets/2Uiplaceholder.png';
 
-const AgencyLandingPage = () => {
-  const scrollToContact = () => {
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
-  };
+/* ── Bento micro-animation visuals ─────────────────────────── */
+const VideoCard = () => (
+  <div className="bento-micro video-micro">
+    <div className="film-strip">
+      {[...Array(6)].map((_, i) => (
+        <motion.div key={i} className="film-frame"
+          animate={{ opacity: [0.25, 1, 0.25] }}
+          transition={{ duration: 1.8, delay: i * 0.2, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      ))}
+    </div>
+    <motion.div className="play-btn-pulse"
+      animate={{ scale: [1, 1.12, 1], boxShadow: ['0 0 0px #00f5d4', '0 0 20px rgba(0,245,212,0.6)', '0 0 0px #00f5d4'] }}
+      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <span className="play-icon">▶</span>
+    </motion.div>
+    <div className="waveform">
+      {[...Array(14)].map((_, i) => (
+        <motion.div key={i} className="wave-bar"
+          animate={{ scaleY: [0.2, 1, 0.4, 0.8, 0.2] }}
+          transition={{ duration: 0.8 + i * 0.05, repeat: Infinity, ease: 'easeInOut', delay: i * 0.04 }}
+        />
+      ))}
+    </div>
+  </div>
+);
 
-  // --- Data for Services ---
+const WebCard = () => (
+  <div className="bento-micro web-micro">
+    <div className="code-window">
+      <div className="code-dots"><span /><span /><span /></div>
+      <div className="code-lines">
+        {[
+          { w: '72%', color: '#c792ea' }, { w: '55%', color: '#82aaff' },
+          { w: '85%', color: '#c3e88d' }, { w: '40%', color: '#f78c6c' },
+          { w: '60%', color: '#89ddff' },
+        ].map((l, i) => (
+          <motion.div key={i} className="code-line" style={{ background: l.color }}
+            initial={{ width: 0, opacity: 0 }}
+            whileInView={{ width: l.w, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+          />
+        ))}
+      </div>
+    </div>
+    {[{ label: 'GL', d: 0 }, { label: 'Next', d: 0.25 }, { label: 'TS', d: 0.5 }, { label: 'React', d: 0.75 }].map((o, i) => (
+      <motion.div key={i} className="tech-orb"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 2.4, delay: o.d, repeat: Infinity, ease: 'easeInOut' }}
+      >{o.label}</motion.div>
+    ))}
+  </div>
+);
+
+const DesignCard = () => (
+  <div className="bento-micro design-micro">
+    <div className="palette-row">
+      {['#00f5d4', '#c084fc', '#facc15', '#f43f5e', '#38bdf8'].map((c, i) => (
+        <motion.div key={i} className="palette-swatch" style={{ background: c }}
+          initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.08 + i * 0.09 }}
+          whileHover={{ scaleY: 1.25 }}
+        />
+      ))}
+    </div>
+    <div className="design-orbit">
+      <motion.div className="orbit-ring" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}>
+        {['✦', '◈', '◉', '✧'].map((s, i) => (
+          <span key={i} className="orbit-node" style={{ '--i': i }}>{s}</span>
+        ))}
+      </motion.div>
+      <div className="orbit-center">Ds</div>
+    </div>
+    <motion.div className="design-cursor" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 0.85, repeat: Infinity }}>|</motion.div>
+  </div>
+);
+
+/* Featured center card — "Everything in one place" style */
+const FeaturedCard = () => (
+  <motion.div className="bento-card bento-featured"
+    initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.2 }}
+    whileHover={{ y: -6, transition: { duration: 0.3 } }}
+  >
+    <div className="featured-inner">
+      <motion.div className="featured-glow"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <div className="featured-tag">// ALL-IN-ONE</div>
+      <h3 className="featured-title">Everything<br />in One Place</h3>
+      <p className="featured-desc">Video. Web. Brand. Design. One collective. Zero compromise.</p>
+      <a href="#contact" className="featured-cta">Start a Project <span>↗</span></a>
+    </div>
+    <div className="bento-glow" />
+  </motion.div>
+);
+
+/* Bottom-right card — branding visual */
+const BrandingCard = () => (
+  <motion.div className="bento-card bento-branding"
+    initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.35 }}
+    whileHover={{ y: -6, transition: { duration: 0.3 } }}
+  >
+    <div className="bento-text-section">
+      <span className="bento-icon">◈</span>
+      <h3 className="bento-title">Branding</h3>
+      <p className="bento-desc">Cohesive brand identity crafted with purpose.</p>
+      <a href="#contact" className="bento-see-more">See More <span className="bento-see-more-arrow">↗</span></a>
+    </div>
+    <div className="bento-visual-section">
+      <div className="branding-visual">
+        {['#00f5d4', '#c084fc', '#6366f1', '#facc15'].map((c, i) => (
+          <motion.div key={i} className="brand-swatch-card"
+            style={{ background: c, borderRadius: 8 }}
+            animate={{ y: [0, -5, 0], rotate: [i % 2 === 0 ? -3 : 3, 0, i % 2 === 0 ? -3 : 3] }}
+            transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
+          />
+        ))}
+      </div>
+    </div>
+    <div className="bento-glow" />
+  </motion.div>
+);
+
+/* ── Main HeroSection ───────────────────────────────────────── */
+const HeroSection = () => {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
+  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const imageY = useTransform(scrollYProgress, [0, 0.5], ['20%', '-20%']);
+  const imageScale = useTransform(scrollYProgress, [0, 0.5], [0.9, 1]);
+
+  const scrollToContact = () => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+
   const services = [
     {
-      id: 'video',
-      title: 'Video Production',
-      description: 'Cinematic storytelling through high-end editing, color grading, and motion graphics that captivate your audience.',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M15 10l5 5-5 5" />
-          <path d="M4 4v16" />
-          <path d="M9 4v16" />
-          <path d="M14 4v16" />
-          <path d="M19 4v16" />
-        </svg>
-      ),
-      features: ['4K Editing', 'VFX & Motion', 'Sound Design', 'Color Grading']
+      id: 'video', title: 'Video Production',
+      description: 'Cinematic storytelling through color grading, VFX, and motion graphics.',
+      icon: '🎬', features: ['4K Editing', 'VFX & Motion', 'Color Grading'],
+      Micro: VideoCard, link: '#contact'
     },
     {
-      id: 'web',
-      title: 'Web Development',
-      description: 'Blazing fast, SEO-optimized websites built on modern stacks like React and Next.js. Built for scale and performance.',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-        </svg>
-      ),
-      features: ['Full Stack', 'E-Commerce', 'Performance', 'SEO']
+      id: 'web', title: 'Web Engineering',
+      description: 'Blazing fast, SEO-optimized experiences. Built for scale and total immersion.',
+      icon: '💻', features: ['WebGL', 'Next.js', 'Performance'],
+      Micro: WebCard, link: '#contact'
     },
     {
-      id: 'design',
-      title: 'UI/UX Design',
-      description: 'User-centric interfaces that convert. We craft design systems, logos, and brand identities that stand out.',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 19l7-7 3 3-7 7-3-3z" />
-          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-          <path d="M2 2l7.586 7.586" />
-          <circle cx="11" cy="11" r="2" />
-        </svg>
-      ),
-      features: ['Brand Identity', 'Prototyping', 'Mobile Apps', 'Design Systems']
+      id: 'design', title: 'Digital Brutalism',
+      description: 'User-centric interfaces that convert and premium brand identities.',
+      icon: '✦', features: ['Brand Identity', 'Micro-Interactions'],
+      Micro: DesignCard, link: '#contact'
     }
   ];
 
-  // --- Animation Variants ---
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
-  };
-
-  const staggerContainer = {
+  const stagger = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
-      }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.05 } }
   };
-
-  // Slower reveal for large images
-  const imageReveal = {
-    hidden: { opacity: 0, y: 60, scale: 0.98 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      scale: 1,
-      transition: { duration: 0.8, ease: "easeOut" } 
-    }
+  const fadeUp = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
   };
 
   return (
-    <div className="agency-landing">
-      <div className="agency-spotlight"></div>
-      <div className="agency-bg-glow-bottom"></div>
+    <div className="agency-landing" ref={containerRef}>
 
-      <div className="agency-container">
-        
-        {/* ================= 1. HERO CONTENT ================= */}
-        <motion.div 
-          className="hero-content"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <motion.div className="hero-badge" variants={fadeInUp}>
-            <span className="hero-badge__icon">✨</span>
-            Agency Portfolio Kit
-          </motion.div>
+      {/* SOFT AURORA BG */}
+      <div className="hero-pillar-bg" aria-hidden="true">
+        <SoftAurora
+          speed={0.6}
+          scale={1.5}
+          brightness={1}
+          color1="#00f5d4"
+          color2="#e100ff"
+          noiseFrequency={2.5}
+          noiseAmplitude={1}
+          bandHeight={0.5}
+          bandSpread={1}
+          octaveDecay={0.1}
+          layerOffset={0}
+          colorSpeed={1}
+          enableMouseInteraction
+          mouseInfluence={0.25}
+        />
+      </div>
+      <div className="cyber-glow-top" />
 
-          <motion.div className="hero-icon-box" variants={fadeInUp}>
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
+      {/* ─── 1. HERO ─── */}
+      <motion.div className="hero-fullscreen" style={{ y: heroY, opacity: heroOpacity }}>
+        <motion.div className="hero-content" variants={stagger} initial="hidden" animate="visible">
+          <motion.div className="hero-badge" variants={fadeUp}>
+            <span className="hero-badge__indicator" />BRANDEDCUT AGENCY // 2026
           </motion.div>
-          
-          <motion.h1 className="hero-title" variants={fadeInUp}>
-            Build stunning digital <br />
-            experiences <span className="text-highlight">faster.</span>
+          <motion.h1 className="hero-title" variants={fadeUp}>
+            We Create <br /><span className="text-kinetic">Digital Experiences.</span>
           </motion.h1>
-
-          <motion.p className="hero-desc" variants={fadeInUp}>
-            Scenoxis is a premium agency delivering high-converting websites and 
-            applications. We turn complex challenges into elegant solutions.
+          <motion.p className="hero-desc" variants={fadeUp}>
+            A premium digital collective turning complex technical challenges into immersive, high-converting digital realities.
           </motion.p>
-
-          <motion.div className="hero-actions" variants={fadeInUp}>
-            <button className="agency-btn primary-btn" onClick={scrollToContact}>
-              Start a Project
-            </button>
-            <button className="agency-btn secondary-btn">
-              View Case Studies
-            </button>
-          </motion.div>
-
-          <motion.div className="hero-features" variants={fadeInUp}>
-            <div className="feature-item"><span className="icon">⚡</span><span>Rapid Delivery</span></div>
-            <div className="feature-item"><span className="icon">📱</span><span>Fully Responsive</span></div>
-            <div className="feature-item"><span className="icon">💎</span><span>Premium Design</span></div>
-            <div className="feature-item"><span className="icon">🛡️</span><span>Scalable Tech</span></div>
+          <motion.div className="hero-actions" variants={fadeUp}>
+            <button className="magnetic-btn primary-btn" onClick={scrollToContact}>INITIATE PROJECT</button>
           </motion.div>
         </motion.div>
+      </motion.div>
 
-        {/* ================= 2. IMAGE LOCATION 1 (Hero Bridge) ================= */}
-        <motion.div 
-          className="showcase-wrapper showcase-wrapper--hero"
-          variants={imageReveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+      <div className="agency-container">
+
+        {/* ─── 2. SHOWCASE ─── */}
+        <motion.div className="showcase-wrapper" style={{ y: imageY, scale: imageScale }}>
           <div className="showcase-inner">
-            <img src={showcaseImageMain} alt="Main Agency Work Showcase" className="showcase-img" />
-            <div className="showcase-overlay"></div>
+            <img src={showcaseImageMain} alt="Agency Showcase" className="showcase-img" />
+            <div className="showcase-overlay-cyber" />
           </div>
         </motion.div>
 
-        {/* ================= 3. SERVICES SECTION ================= */}
-        <div className="services-wrapper">
-          <motion.div 
-            className="services-header"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+        {/* ─── 3. BENTO GRID ─── */}
+        <div className="bento-services-wrapper">
+          <motion.div className="services-header"
+            initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-10%' }} transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <span className="section-label">Our Expertise</span>
-            <h2 className="section-title">
-              Solutions that <span className="text-highlight">scale.</span>
+            <span className="section-label-cyber">// EXPERTISE</span>
+            <h2 className="section-title-cyber">
+              SYSTEMS BUILT FOR <span className="text-neon">IMPACT.</span>
             </h2>
-            <p className="section-subtitle">
-              We combine technical precision with creative flair to deliver digital products that leave a lasting impact.
-            </p>
           </motion.div>
 
-          <motion.div 
-            className="services-grid"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            {services.map((service) => (
-              <motion.div 
-                key={service.id} 
-                className="service-card"
-                variants={fadeInUp}
-                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-              >
-                <div className="service-icon-box">
-                  {service.icon}
+          {/* 3-column grid — row 1: Video (col1 rowspan2) | Web (col2) | Design (col3)
+                             row 2:                         | Featured  | Branding        */}
+          <motion.div className="bento-grid" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-8%' }}>
+
+            {/* ── Video — left col, spans 2 rows ── */}
+            <motion.div className="bento-card bento-video" variants={fadeUp}
+              whileHover={{ y: -6, transition: { duration: 0.3 } }}
+            >
+              <div className="bento-text-section">
+                <span className="bento-icon">{services[0].icon}</span>
+                <h3 className="bento-title">{services[0].title}</h3>
+                <p className="bento-desc">{services[0].description}</p>
+                <div className="bento-tags">
+                  {services[0].features.map((f, i) => <span key={i} className="bento-tag">{f}</span>)}
                 </div>
-                
-                <h3 className="service-title">{service.title}</h3>
-                <p className="service-desc">{service.description}</p>
-                
-                <div className="service-tags">
-                  {service.features.map((feature, i) => (
-                    <span key={i} className="service-tag">{feature}</span>
-                  ))}
+                <a href={services[0].link} className="bento-see-more">See More <span className="bento-see-more-arrow">↗</span></a>
+              </div>
+              <div className="bento-visual-section"><VideoCard /></div>
+              <div className="bento-glow" />
+              <div className="bento-border-sweep" />
+            </motion.div>
+
+            {/* ── Web — center top ── */}
+            <motion.div className="bento-card bento-web" variants={fadeUp}
+              whileHover={{ y: -6, transition: { duration: 0.3 } }}
+            >
+              <div className="bento-text-section">
+                <span className="bento-icon">{services[1].icon}</span>
+                <h3 className="bento-title">{services[1].title}</h3>
+                <p className="bento-desc">{services[1].description}</p>
+                <div className="bento-tags">
+                  {services[1].features.map((f, i) => <span key={i} className="bento-tag">{f}</span>)}
                 </div>
-                <div className="card-glow"></div>
-              </motion.div>
-            ))}
+                <a href={services[1].link} className="bento-see-more">See More <span className="bento-see-more-arrow">↗</span></a>
+              </div>
+              <div className="bento-visual-section"><WebCard /></div>
+              <div className="bento-glow" />
+              <div className="bento-border-sweep" />
+            </motion.div>
+
+            {/* ── Design — right top ── */}
+            <motion.div className="bento-card bento-design" variants={fadeUp}
+              whileHover={{ y: -6, transition: { duration: 0.3 } }}
+            >
+              <div className="bento-text-section">
+                <span className="bento-icon">{services[2].icon}</span>
+                <h3 className="bento-title">{services[2].title}</h3>
+                <p className="bento-desc">{services[2].description}</p>
+                <div className="bento-tags">
+                  {services[2].features.map((f, i) => <span key={i} className="bento-tag">{f}</span>)}
+                </div>
+                <a href={services[2].link} className="bento-see-more">See More <span className="bento-see-more-arrow">↗</span></a>
+              </div>
+              <div className="bento-visual-section"><DesignCard /></div>
+              <div className="bento-glow" />
+              <div className="bento-border-sweep" />
+            </motion.div>
+
+            {/* ── Featured center card — row 2 col 2 ── */}
+            <FeaturedCard />
+
+            {/* ── Branding — row 2 col 3 ── */}
+            <BrandingCard />
+
           </motion.div>
         </div>
 
-        {/* ================= 4. IMAGE LOCATION 2 (Featured Project) ================= */}
-        {/* Placed AFTER services to break the rhythm */}
-        {/* <motion.div 
-          className="showcase-section"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <div className="showcase-header-small">
-            <span className="section-label">Featured Project</span>
-            <h3>E-Commerce Dashboard</h3>
-          </div>
-          <motion.div 
-            className="showcase-wrapper showcase-wrapper--interstitial"
-            variants={imageReveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+        {/* ─── 4. INFINITE SPHERE ─── */}
+        <div className="infinite-menu-section">
+          <motion.div className="infinite-menu-header"
+            initial={{ y: 60, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, margin: '-10%' }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="showcase-inner">
-              <img src={showcaseImageTwo} alt="Featured Project One" className="showcase-img" />
-              <div className="showcase-overlay"></div>
-            </div>
+            <span className="section-label-cyber">// FEATURED WORK</span>
+            <h2 className="section-title-cyber">SPIN THE <span className="text-neon">ARCHIVE.</span></h2>
+            <p className="infinite-menu-subtitle">Drag to explore. Click to visit.</p>
           </motion.div>
-        </motion.div> */}
-
-        {/* ================= 5. IMAGE LOCATION 3 (Final Visual) ================= */}
-        {/* Placed before Footer to encourage contact */}
-        {/* <motion.div 
-          className="showcase-section"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <div className="showcase-header-small">
-            <span className="section-label">Latest Work</span>
-            <h3>Mobile Application Design</h3>
-          </div>
-          <motion.div 
-            className="showcase-wrapper showcase-wrapper--interstitial"
-            variants={imageReveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+          <motion.div className="infinite-menu-canvas-wrapper"
+            initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-10%' }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="showcase-inner">
-              <img src={showcaseImageThree} alt="Featured Project Two" className="showcase-img" />
-              <div className="showcase-overlay"></div>
-            </div>
+            <InfiniteMenu
+              items={[
+                { image: 'https://picsum.photos/600/600?grayscale&random=1', link: 'https://my-portfolio-two-cyan-79.vercel.app/', title: 'TechFlow', description: 'React Analytics Dashboard' },
+                { image: 'https://picsum.photos/600/600?grayscale&random=2', link: 'https://petv-88-g8qr.vercel.app/', title: "McDonald's", description: 'E-Commerce Next.js' },
+                { image: 'https://picsum.photos/600/600?grayscale&random=3', link: 'https://www.behance.net/gallery/238365077', title: 'EcoVision', description: 'Brand Identity' },
+                { image: 'https://picsum.photos/600/600?grayscale&random=4', link: 'https://www.figma.com/file/3X4LDeFadKoiCbNQU0fZ9h', title: 'Minimalist UI', description: 'App Design System' }
+              ]}
+              scale={1}
+            />
           </motion.div>
-        </motion.div> */}
-
-
-        {/* ================= 6. FOOTER CTA ================= */}
-        <motion.div 
-          className="services-footer"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-        >
-          <p>Want to reach to us..</p>
-          <button 
-            className="footer-link"
-            onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Let get in touch &rarr;
-          </button>
-        </motion.div>
+        </div>
 
       </div>
     </div>
   );
 };
 
-export default AgencyLandingPage;
+export default HeroSection;

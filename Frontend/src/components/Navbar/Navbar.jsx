@@ -94,7 +94,7 @@ const Navbar = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <span className="navbar__logo-text">Scenoxis</span>
+          <span className="navbar__logo-text">BrandedCut</span>
           <span className="navbar__logo-icon">{theme.icon}</span>
         </motion.div>
 

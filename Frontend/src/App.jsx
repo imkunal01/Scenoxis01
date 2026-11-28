@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import Lenis from 'lenis';
 import AdminLogin from './admin/AdminLogin';
 import AdminForms from './admin/AdminForms';
 import { ThemeProvider } from './contexts/ThemeContext';
 import CardNav from './components/CardNav';
-import logo from './assets/logo2.png';
+import logo from './assets/logo3.png';
 import HeroSection from './components/HeroSection';
 import ServicesSection from './components/ServicesSection';
 import PortfolioSection from './components/PortfolioSection';
@@ -13,10 +14,34 @@ import AboutSection from './components/AboutSection';
 import TeamSection from './components/TeamSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import CursorGlow from './components/CursorGlow';
 import './styles/global.css';
 
 function App() {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.0,           // slightly snappier = fewer composited frames
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      smoothTouch: false,
+      touchMultiplier: 1.5,
+      infinite: false,
+    });
+
+    let rafId;
+    function raf(time) {
+      if (!document.hidden) lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
   const path = typeof window !== 'undefined' ? window.location.pathname : '/'
   const isAdmin = path.startsWith('/admin')
   if (isAdmin) {
@@ -62,22 +87,20 @@ function App() {
   return (
     <ThemeProvider>
       <div className="app">
-        {/* <CursorGlow /> */}
         <CardNav
           logo={logo}
-          logoAlt="Scenoxis Logo"
+          logoAlt="BrandedCut Logo"
           items={items}
           ease="power3.out"
         />
         <main>
           <HeroSection />
-          {/* <ServicesSection /> */}
           <PortfolioSection />
-          <ContactSection />
-          <TestimonialsSection />
-          <ProcessSection />
           <AboutSection />
+          <ProcessSection />
+          <TestimonialsSection />
           <TeamSection />
+          <ContactSection />
         </main>
         <Footer />
       </div>

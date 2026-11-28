@@ -1,210 +1,152 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { useTheme } from '../../contexts/ThemeContext';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import './TestimonialsSection.css';
 
-const TestimonialsSection = () => {
-  const { theme } = useTheme();
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+const testimonials = [
+  {
+    id: 1, name: 'Sarah Johnson', role: 'CEO', company: 'TechStart Inc.',
+    quote: 'BrandedCut transformed our brand identity completely. Their attention to detail and creative vision exceeded our expectations. The team delivered beyond what we imagined.',
+    rating: 5, project: 'Brand Identity & Web Design', initials: 'SJ',
+  },
+  {
+    id: 2, name: 'Michael Chen', role: 'Marketing Director', company: 'Creative Agency',
+    quote: 'The video production quality is outstanding. They captured our vision perfectly and delivered a cinematic experience that elevated our product launch to another level.',
+    rating: 5, project: 'Product Launch Video', initials: 'MC',
+  },
+  {
+    id: 3, name: 'Emily Rodriguez', role: 'Founder', company: 'EcoVision',
+    quote: 'Working with BrandedCut was a game-changer. Their web development skills and design expertise helped us create a platform that truly represents our mission.',
+    rating: 5, project: 'E-commerce Platform', initials: 'ER',
+  },
+  {
+    id: 4, name: 'David Thompson', role: 'Creative Director', company: 'Fashion Forward',
+    quote: "The team's creativity and technical expertise are unmatched. They brought our fashion campaign to life with stunning visuals and seamless execution.",
+    rating: 5, project: 'Fashion Campaign', initials: 'DT',
+  },
+];
 
-  const testimonials = [
-    {
-      id: 1,
-      name: 'Sarah Johnson',
-      role: 'CEO, TechStart Inc.',
-      company: 'TechStart Inc.',
-      image: '/api/placeholder/80/80',
-      quote: 'Scenoxis transformed our brand identity completely. Their attention to detail and creative vision exceeded our expectations. The team delivered beyond what we imagined.',
-      rating: 5,
-      project: 'Brand Identity & Web Design'
-    },
-    {
-      id: 2,
-      name: 'Michael Chen',
-      role: 'Marketing Director',
-      company: 'Creative Agency',
-      image: '/api/placeholder/80/80',
-      quote: 'The video production quality is outstanding. They captured our vision perfectly and delivered a cinematic experience that elevated our product launch.',
-      rating: 5,
-      project: 'Product Launch Video'
-    },
-    {
-      id: 3,
-      name: 'Emily Rodriguez',
-      role: 'Founder',
-      company: 'EcoVision',
-      image: '/api/placeholder/80/80',
-      quote: 'Working with Scenoxis was a game-changer. Their web development skills and design expertise helped us create a platform that truly represents our mission.',
-      rating: 5,
-      project: 'E-commerce Platform'
-    },
-    {
-      id: 4,
-      name: 'David Thompson',
-      role: 'Creative Director',
-      company: 'Fashion Forward',
-      image: '/api/placeholder/80/80',
-      quote: 'The team\'s creativity and technical expertise are unmatched. They brought our fashion campaign to life with stunning visuals and seamless execution.',
-      rating: 5,
-      project: 'Fashion Campaign'
-    }
-  ];
+const TestimonialsSection = () => {
+  const [active, setActive] = useState(0);
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['5%', '-5%']);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
+    const t = setInterval(() => setActive(p => (p + 1) % testimonials.length), 6000);
+    return () => clearInterval(t);
+  }, []);
 
-    return () => clearInterval(interval);
-  }, [testimonials.length]);
-
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const goToTestimonial = (index) => {
-    setCurrentTestimonial(index);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const testimonialVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut'
-      }
-    }
+  const slideVariants = {
+    enter: { x: 60, opacity: 0 },
+    center: { x: 0, opacity: 1, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+    exit: { x: -60, opacity: 0, transition: { duration: 0.4, ease: 'easeIn' } },
   };
 
   return (
-    <section className="testimonials-section" style={{ background: '#000000' }}>
-      
-      <div className="testimonials-section__container">
-        <motion.div
-          className="testimonials-section__header"
-          initial={{ y: 30, opacity: 0 }}
+    <section className="testimonials-section" ref={sectionRef}>
+      <motion.div className="testimonials-bg-orb" style={{ y: bgY }} />
+
+      <div className="testimonials-container">
+        <motion.div className="testimonials-header"
+          initial={{ y: 60, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-10%' }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h2 className="testimonials-section__title">What Our Clients Say</h2>
-          <p className="testimonials-section__subtitle">
-            Don't just take our word for it - hear from the amazing clients we've worked with
-          </p>
+          <span className="section-label-cyber">// CLIENT LOG</span>
+          <h2 className="testimonials-title">
+            SIGNAL FROM THE <span className="text-kinetic">FIELD.</span>
+          </h2>
         </motion.div>
 
-        <motion.div
-          className="testimonials-section__content"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <div className="testimonials-section__carousel">
-            <motion.div
-              className="testimonials-section__testimonial"
-              key={currentTestimonial}
-              variants={testimonialVariants}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-            >
-              <div className="testimonials-section__quote-container">
-                <div className="testimonials-section__quote-icon">
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </div>
-                <blockquote className="testimonials-section__quote">
-                  {testimonials[currentTestimonial].quote}
-                </blockquote>
-                <div className="testimonials-section__rating">
-                  {[...Array(testimonials[currentTestimonial].rating)].map((_, i) => (
-                    <span key={i} className="testimonials-section__star">★</span>
-                  ))}
-                </div>
-              </div>
-              
-              <div className="testimonials-section__author">
-                <div className="testimonials-section__author-image">
-                  <img 
-                    src={testimonials[currentTestimonial].image} 
-                    alt={testimonials[currentTestimonial].name}
-                  />
-                </div>
-                <div className="testimonials-section__author-info">
-                  <h4 className="testimonials-section__author-name">
-                    {testimonials[currentTestimonial].name}
-                  </h4>
-                  <p className="testimonials-section__author-role">
-                    {testimonials[currentTestimonial].role}
-                  </p>
-                  <p className="testimonials-section__author-company">
-                    {testimonials[currentTestimonial].company}
-                  </p>
-                  <div className="testimonials-section__project">
-                    {testimonials[currentTestimonial].project}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+        <div className="testimonials-layout">
+          {/* Left: Large quote */}
+          <motion.div className="testimonials-main"
+            initial={{ x: -60, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, margin: '-10%' }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="testimonials-quote-mark">"</div>
 
-          <div className="testimonials-section__controls">
-            <motion.button
-              className="testimonials-section__nav-button"
-              onClick={prevTestimonial}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </motion.button>
-            
-            <div className="testimonials-section__dots">
-              {testimonials.map((_, index) => (
-                <motion.button
-                  key={index}
-                  className={`testimonials-section__dot ${index === currentTestimonial ? 'testimonials-section__dot--active' : ''}`}
-                  onClick={() => goToTestimonial(index)}
-                  whileHover={{ scale: 1.2 }}
-                  whileTap={{ scale: 0.8 }}
-                />
+            <AnimatePresence mode="wait">
+              <motion.blockquote
+                key={active}
+                className="testimonials-quote"
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+              >
+                {testimonials[active].quote}
+              </motion.blockquote>
+            </AnimatePresence>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`author-${active}`}
+                className="testimonials-author"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0, transition: { delay: 0.3, duration: 0.5 } }}
+                exit={{ opacity: 0 }}
+              >
+                <div className="testimonials-avatar">
+                  {testimonials[active].initials}
+                </div>
+                <div>
+                  <div className="testimonials-author-name">{testimonials[active].name}</div>
+                  <div className="testimonials-author-role">{testimonials[active].role} — {testimonials[active].company}</div>
+                </div>
+                <div className="testimonials-project-tag">
+                  {testimonials[active].project}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="testimonials-stars">
+              {[...Array(5)].map((_, i) => (
+                <motion.span key={i} className="star" initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5 + i * 0.06 }}>★</motion.span>
               ))}
             </div>
-            
-            <motion.button
-              className="testimonials-section__nav-button"
-              onClick={nextTestimonial}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </motion.button>
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* Right: Sidebar cards */}
+          <motion.div className="testimonials-sidebar"
+            initial={{ x: 60, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, margin: '-10%' }}
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {testimonials.map((t, i) => (
+              <motion.button
+                key={t.id}
+                className={`testimonials-sidebar-card ${i === active ? 'active' : ''}`}
+                onClick={() => setActive(i)}
+                whileHover={{ x: 6 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="sidebar-card-avatar">{t.initials}</div>
+                <div>
+                  <div className="sidebar-card-name">{t.name}</div>
+                  <div className="sidebar-card-role">{t.company}</div>
+                </div>
+                {i === active && (
+                  <motion.div className="sidebar-card-active-glow" layoutId="activeGlow" />
+                )}
+              </motion.button>
+            ))}
+
+            {/* Progress bar */}
+            <div className="testimonials-progress-bar">
+              <motion.div className="testimonials-progress-fill"
+                key={active}
+                initial={{ width: '0%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: 6, ease: 'linear' }}
+              />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

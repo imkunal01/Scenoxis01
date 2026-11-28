@@ -1,157 +1,116 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useTheme } from '../../contexts/ThemeContext';
 import './TeamSection.css';
 
+const teamMembers = [
+  {
+    id: 1, name: 'Alex Johnson', role: 'Creative Director',
+    bio: 'Visionary leader with 10+ years in creative direction and brand strategy.',
+    initials: 'AJ', accentColor: 'var(--electric)',
+    social: { linkedin: '#', twitter: '#', dribbble: '#' }
+  },
+  {
+    id: 2, name: 'Sarah Chen', role: 'Lead Developer',
+    bio: 'Full-stack architect passionate about bleeding-edge technology and WebGL.',
+    initials: 'SC', accentColor: 'rgba(192,132,252,1)',
+    social: { linkedin: '#', github: '#', twitter: '#' }
+  },
+  {
+    id: 3, name: 'Mike Rodriguez', role: 'Motion Director',
+    bio: 'Award-winning video editor and motion graphics specialist with a cinematic lens.',
+    initials: 'MR', accentColor: 'var(--electric)',
+    social: { linkedin: '#', vimeo: '#', instagram: '#' }
+  },
+  {
+    id: 4, name: 'Emma Wilson', role: 'UI/UX Lead',
+    bio: 'UX systems designer focused on creating the most precise and intuitive interfaces.',
+    initials: 'EW', accentColor: 'rgba(192,132,252,1)',
+    social: { linkedin: '#', dribbble: '#', behance: '#' }
+  }
+];
+
+const socialLabels = { linkedin: 'LI', twitter: 'TW', github: 'GH', dribbble: 'DR', vimeo: 'VI', instagram: 'IG', behance: 'BE' };
+
+const stagger = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
+};
+const riseItem = {
+  hidden: { y: 80, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } }
+};
+
 const TeamSection = () => {
-  const { theme } = useTheme();
-  const [hoveredMember, setHoveredMember] = useState(null);
-
-  const teamMembers = [
-    {
-      id: 1,
-      name: 'Alex Johnson',
-      role: 'Creative Director',
-      image: '/api/placeholder/300/300',
-      bio: 'Visionary leader with 10+ years in creative direction',
-      social: {
-        linkedin: '#',
-        twitter: '#',
-        dribbble: '#'
-      }
-    },
-    {
-      id: 2,
-      name: 'Sarah Chen',
-      role: 'Lead Developer',
-      image: '/api/placeholder/300/300',
-      bio: 'Full-stack developer passionate about cutting-edge technology',
-      social: {
-        linkedin: '#',
-        github: '#',
-        twitter: '#'
-      }
-    },
-    {
-      id: 3,
-      name: 'Mike Rodriguez',
-      role: 'Video Editor',
-      image: '/api/placeholder/300/300',
-      bio: 'Award-winning video editor and motion graphics specialist',
-      social: {
-        linkedin: '#',
-        vimeo: '#',
-        instagram: '#'
-      }
-    },
-    {
-      id: 4,
-      name: 'Emma Wilson',
-      role: 'UI/UX Designer',
-      image: '/api/placeholder/300/300',
-      bio: 'User experience designer focused on creating intuitive interfaces',
-      social: {
-        linkedin: '#',
-        dribbble: '#',
-        behance: '#'
-      }
-    }
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const memberVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut'
-      }
-    }
-  };
+  const [hovered, setHovered] = useState(null);
 
   return (
-    <section className="team-section" style={{ background: '#000000' }}>
-      
-      <div className="team-section__container">
-        <motion.div
-          className="team-section__header"
-          initial={{ y: 30, opacity: 0 }}
+    <section className="team-section">
+      <div className="team-container">
+        <motion.div className="team-header"
+          initial={{ y: 60, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-10%' }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h2 className="team-section__title">Meet Our Team</h2>
-          <p className="team-section__subtitle">
-            The creative minds behind Scenoxis - passionate professionals dedicated to excellence
-          </p>
+          <span className="section-label-cyber">// THE CREW</span>
+          <h2 className="team-title">
+            MEET THE <span className="text-kinetic">UNIT.</span>
+          </h2>
+          <p className="team-subtitle">The creative engineers and digital architects behind BrandedCut.</p>
         </motion.div>
 
-        <motion.div
-          className="team-section__grid"
-          variants={containerVariants}
+        <motion.div className="team-grid"
+          variants={stagger}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '-5%' }}
         >
-          {teamMembers.map((member) => (
-            <motion.div
-              key={member.id}
-              className="team-section__member"
-              variants={memberVariants}
-              whileHover={{ 
-                y: -10,
-                transition: { duration: 0.3 }
-              }}
-              onHoverStart={() => setHoveredMember(member.id)}
-              onHoverEnd={() => setHoveredMember(null)}
+          {teamMembers.map((m) => (
+            <motion.div key={m.id} className="team-card" variants={riseItem}
+              onHoverStart={() => setHovered(m.id)}
+              onHoverEnd={() => setHovered(null)}
+              whileHover={{ y: -12 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="team-section__member-image">
-                <img 
-                  src={member.image} 
-                  alt={member.name}
-                  loading="lazy"
-                />
-                <div className="team-section__member-overlay">
-                  <div className="team-section__member-social">
-                    {Object.entries(member.social).map(([platform, url]) => (
-                      <motion.a
-                        key={platform}
-                        href={url}
-                        className="team-section__social-link"
-                        whileHover={{ scale: 1.2 }}
-                        whileTap={{ scale: 0.9 }}
-                      >
-                        <span className={`team-section__social-icon team-section__social-icon--${platform}`}>
-                          {platform === 'linkedin' && '💼'}
-                          {platform === 'twitter' && '🐦'}
-                          {platform === 'github' && '🐙'}
-                          {platform === 'dribbble' && '🏀'}
-                          {platform === 'vimeo' && '🎬'}
-                          {platform === 'instagram' && '📷'}
-                          {platform === 'behance' && '🎨'}
-                        </span>
-                      </motion.a>
-                    ))}
-                  </div>
+              {/* Avatar */}
+              <div className="team-card-avatar-wrap" style={{ '--accent': m.accentColor }}>
+                <div className="team-card-avatar">
+                  {m.initials}
                 </div>
+                {/* Animated ring on hover */}
+                <motion.div className="team-card-ring"
+                  animate={{ opacity: hovered === m.id ? 1 : 0, scale: hovered === m.id ? 1 : 0.8 }}
+                  transition={{ duration: 0.4 }}
+                  style={{ borderColor: m.accentColor }}
+                />
               </div>
-              
-              <div className="team-section__member-info">
-                <h3 className="team-section__member-name">{member.name}</h3>
-                <p className="team-section__member-role">{member.role}</p>
-                <p className="team-section__member-bio">{member.bio}</p>
+
+              <div className="team-card-info">
+                <div className="team-card-role-tag" style={{ color: m.accentColor, borderColor: m.accentColor }}>
+                  {m.role}
+                </div>
+                <h3 className="team-card-name">{m.name}</h3>
+                <p className="team-card-bio">{m.bio}</p>
               </div>
+
+              {/* Social links - appears on hover */}
+              <motion.div className="team-card-social"
+                animate={{ opacity: hovered === m.id ? 1 : 0, y: hovered === m.id ? 0 : 10 }}
+                transition={{ duration: 0.3 }}
+              >
+                {Object.entries(m.social).map(([platform, url]) => (
+                  <motion.a key={platform} href={url} className="team-social-btn"
+                    style={{ '--btn-color': m.accentColor }}
+                    whileHover={{ scale: 1.1, borderColor: m.accentColor }}
+                    target="_blank" rel="noopener noreferrer"
+                  >
+                    {socialLabels[platform]}
+                  </motion.a>
+                ))}
+              </motion.div>
+
+              {/* Background glow */}
+              <div className="team-card-glow" style={{ background: `radial-gradient(circle, ${m.accentColor} 0%, transparent 70%)` }} />
             </motion.div>
           ))}
         </motion.div>

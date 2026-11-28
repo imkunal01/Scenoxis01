@@ -42,7 +42,7 @@ const themes = {
     icon: '🎨'
   },
   default: {
-    name: 'Scenoxis',
+    name: 'BrandedCut',
     accent: '#8b5cf6',
     accentGlow: 'rgba(139, 92, 246, 0.3)',
     background: 'linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #2d1b69 100%)',

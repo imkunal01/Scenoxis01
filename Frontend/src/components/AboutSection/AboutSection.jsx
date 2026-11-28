@@ -1,160 +1,150 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { useTheme } from '../../contexts/ThemeContext';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import './AboutSection.css';
 
+const values = [
+  { title: 'INNOVATION', description: 'We constantly push boundaries and explore new technologies to deliver cutting-edge solutions.', icon: '🚀', accent: 'var(--electric)' },
+  { title: 'QUALITY', description: 'Every project is crafted with meticulous attention to detail. No corners cut, ever.', icon: '✦', accent: 'rgba(192,132,252,1)' },
+  { title: 'COLLABORATION', description: 'We work as an extension of your team — your vision becomes our relentless mission.', icon: '◈', accent: 'var(--electric)' },
+  { title: 'EXCELLENCE', description: 'We strive for excellence in everything: from initial concept to the final deployment.', icon: '◉', accent: 'rgba(192,132,252,1)' }
+];
+
+const stats = [
+  { number: '50+', label: 'Projects Delivered' },
+  { number: '30+', label: 'Happy Clients' },
+  { number: '4', label: 'Years on the Grid' },
+  { number: '100%', label: 'Client Satisfaction' },
+];
+
 const AboutSection = () => {
-  const { theme } = useTheme();
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const textY = useTransform(scrollYProgress, [0, 1], ['5%', '-5%']);
+  const statsY = useTransform(scrollYProgress, [0.3, 1], ['30px', '-10px']);
 
-  const values = [
-    {
-      title: 'Innovation',
-      description: 'We constantly push boundaries and explore new technologies to deliver cutting-edge solutions.',
-      icon: '🚀'
-    },
-    {
-      title: 'Quality',
-      description: 'Every project is crafted with meticulous attention to detail and uncompromising quality standards.',
-      icon: '✨'
-    },
-    {
-      title: 'Collaboration',
-      description: 'We work closely with our clients as partners, ensuring their vision becomes our mission.',
-      icon: '🤝'
-    },
-    {
-      title: 'Excellence',
-      description: 'We strive for excellence in everything we do, from initial concept to final delivery.',
-      icon: '🏆'
-    }
-  ];
-
-  const containerVariants = {
+  const stagger = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
   };
-
-  const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: 'easeOut'
-      }
-    }
+  const riseItem = {
+    hidden: { y: 60, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } }
   };
 
   return (
-    <section id="about" className="about-section" style={{ background: '#000000' }}>
-      
-      
-      <div className="about-section__container">
-        <motion.div
-          className="about-section__header"
-          initial={{ y: 30, opacity: 0 }}
+    <section id="about" className="about-section" ref={sectionRef}>
+      <div className="about-container">
+
+        {/* --- HEADER --- */}
+        <motion.div className="about-header"
+          initial={{ y: 60, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-10%' }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h2 className="about-section__title">About Scenoxis</h2>
-          <p className="about-section__subtitle">
-            We are a creative agency passionate about bringing visions to life through innovative design and technology.
-          </p>
+          <span className="section-label-cyber">// THE COLLECTIVE</span>
+          <h2 className="about-title">
+            WHO WE <span className="text-kinetic">ARE.</span>
+          </h2>
         </motion.div>
 
-        <div className="about-section__content">
-          <motion.div
-            className="about-section__story"
-            initial={{ x: -50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h3 className="about-section__story-title">Our Story</h3>
-            <div className="about-section__story-content">
-              <p>
-                Founded in 2020, Scenoxis emerged from a simple belief: that great design and technology 
-                can transform ideas into extraordinary experiences. We started as a small team of passionate 
-                creators and have grown into a full-service creative agency.
-              </p>
-              <p>
-                Our journey has been marked by continuous learning, innovation, and a commitment to 
-                delivering exceptional results. We've had the privilege of working with startups, 
-                established brands, and everything in between.
-              </p>
-              <p>
-                Today, we continue to push the boundaries of what's possible, combining creativity 
-                with cutting-edge technology to create solutions that not only meet but exceed our 
-                clients' expectations.
-              </p>
-            </div>
+        {/* --- STORY + ILLUSTRATION ROW --- */}
+        <div className="about-story-row">
+          <motion.div className="about-story-text" style={{ y: textY }}>
+            <motion.p className="about-story-lead"
+              initial={{ x: -40, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Founded in 2020, BrandedCut emerged from a simple conviction — that great design and technology&nbsp;can&nbsp;transform ideas into extraordinary experiences.
+            </motion.p>
+            <motion.p className="about-story-body"
+              initial={{ x: -40, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            >
+              We started as a small team of passionate creators and evolved into a full-service creative powerhouse. Our journey is marked by continuous learning, bold innovation, and an obsessive commitment to delivering exceptional results.
+            </motion.p>
+            <motion.p className="about-story-body"
+              initial={{ x: -40, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
+              Today, we combine creativity with cutting-edge technology to craft solutions that don't just meet expectations — they obliterate them.
+            </motion.p>
           </motion.div>
 
-          <motion.div
-            className="about-section__values"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
+          {/* Abstract decorative element */}
+          <motion.div className="about-decorative"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h3 className="about-section__values-title">Our Values</h3>
-            <div className="about-section__values-grid">
-              {values.map((value, index) => (
-                <motion.div
-                  key={index}
-                  className="about-section__value-card"
-                  variants={itemVariants}
-                  whileHover={{ 
-                    y: -10,
-                    transition: { duration: 0.3 }
-                  }}
-                >
-                  <div className="about-section__value-icon">
-                    {value.icon}
-                  </div>
-                  <h4 className="about-section__value-title">
-                    {value.title}
-                  </h4>
-                  <p className="about-section__value-description">
-                    {value.description}
-                  </p>
-                </motion.div>
+            <div className="about-grid-art" aria-hidden="true">
+              {Array.from({ length: 25 }).map((_, i) => (
+                <motion.div key={i} className="grid-art-cell"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: Math.random() * 0.6 + 0.1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.02, duration: 0.5 }}
+                />
               ))}
+            </div>
+            <div className="about-tagline-block">
+              <span className="about-tagline">KINETIC LIGHT</span>
+              <span className="about-tagline-sub">EST. 2020 // PUNJAB, IN</span>
             </div>
           </motion.div>
         </div>
 
-        <motion.div
-          className="about-section__stats"
-          initial={{ y: 30, opacity: 0 }}
+        {/* --- STATS BAR --- */}
+        <motion.div className="about-stats-bar"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-5%' }}
+          style={{ y: statsY }}
+        >
+          {stats.map((s, i) => (
+            <motion.div key={i} className="stat-item" variants={riseItem}>
+              <div className="stat-number">{s.number}</div>
+              <div className="stat-label">{s.label}</div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* --- VALUES BENTO GRID --- */}
+        <motion.div className="about-values-header"
+          initial={{ y: 40, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.8 }}
         >
-          <div className="about-section__stat">
-            <div className="about-section__stat-number">50+</div>
-            <div className="about-section__stat-label">Projects Completed</div>
-          </div>
-          <div className="about-section__stat">
-            <div className="about-section__stat-number">30+</div>
-            <div className="about-section__stat-label">Happy Clients</div>
-          </div>
-          <div className="about-section__stat">
-            <div className="about-section__stat-number">4</div>
-            <div className="about-section__stat-label">Years Experience</div>
-          </div>
-          <div className="about-section__stat">
-            <div className="about-section__stat-number">100%</div>
-            <div className="about-section__stat-label">Client Satisfaction</div>
-          </div>
+          <span className="section-label-cyber">// CORE PROTOCOLS</span>
         </motion.div>
+
+        <motion.div className="about-values-grid"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-5%' }}
+        >
+          {values.map((v, i) => (
+            <motion.div key={i} className="value-card" variants={riseItem}
+              whileHover={{ borderColor: v.accent, transition: { duration: 0.3 } }}
+            >
+              <div className="value-icon" style={{ color: v.accent }}>{v.icon}</div>
+              <h4 className="value-title">{v.title}</h4>
+              <p className="value-description">{v.description}</p>
+              <div className="value-glow" style={{ background: `radial-gradient(circle, ${v.accent} 0%, transparent 70%)` }} />
+            </motion.div>
+          ))}
+        </motion.div>
+
       </div>
     </section>
   );

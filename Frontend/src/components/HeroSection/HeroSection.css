@@ -1,462 +1,1015 @@
 /* =========================================
-   GLOBAL VARIABLES & RESET
+   ROUTING VARIABLES & RESET
    ========================================= */
-:root {
-  --bg-color: #050505;
-  --accent-color: #7832FF; /* Hero Purple */
-  --accent-glow: rgba(120, 50, 255, 0.6);
-  --text-main: #ffffff;
-  --text-muted: #9ca3af;
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --font-sans: 'Inter', sans-serif;
-}
-
 .agency-landing {
   position: relative;
   width: 100%;
-  background-color: var(--bg-color);
+  background-color: var(--midnight);
   overflow: hidden;
-  color: var(--text-main);
-  font-family: var(--font-sans);
-  padding-top: 120px; 
-  padding-bottom: 100px;
+  color: var(--white);
+  font-family: var(--font-body);
 }
 
-/* =========================================
-   BACKGROUND EFFECTS
-   ========================================= */
-.agency-spotlight {
+/* ─── LIGHT PILLAR HERO BACKGROUND ─── */
+.hero-pillar-bg {
   position: absolute;
-  top: -150px;
+  inset: 0;
+  z-index: 0;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Dim the pillar so text stays readable */
+.hero-pillar-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 8, 0.45);
+  pointer-events: none;
+}
+
+.cyber-glow-top {
+  position: absolute;
+  top: -20vh;
   left: 50%;
   transform: translateX(-50%);
-  width: 140%;
-  height: 800px;
-  background: radial-gradient(
-    50% 50% at center,
-    rgba(120, 50, 255, 0.5) 0%,
-    rgba(120, 50, 255, 0.05) 50%,
-    transparent 100%
-  );
-  filter: blur(80px);
-  opacity: 0.8;
+  width: 150vw;
+  height: 80vh;
+  background: radial-gradient(ellipse at top center, rgba(0, 245, 212, 0.15) 0%, rgba(192, 132, 252, 0.1) 40%, transparent 70%);
+  filter: blur(100px);
   pointer-events: none;
   z-index: 0;
-}
-
-.agency-bg-glow-bottom {
-  position: absolute;
-  top: 60%; 
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  max-width: 1000px;
-  height: 800px;
-  background: radial-gradient(circle, rgba(120, 50, 255, 0.05) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.agency-container {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 /* =========================================
-   HERO STYLES
+   HERO FULLSCREEN (Cinematic)
    ========================================= */
+.hero-fullscreen {
+  height: 100vh;
+  min-height: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
 .hero-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  max-width: 800px;
-  margin-bottom: 60px;
+  max-width: 1000px;
+  padding: 0 24px;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  font-size: 0.875rem;
-  color: var(--text-main);
-  margin-bottom: 24px;
-  backdrop-filter: blur(10px);
+  gap: 12px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  backdrop-filter: blur(8px);
 }
 
-.hero-icon-box {
-  width: 64px;
-  height: 64px;
-  background: linear-gradient(135deg, var(--accent-color), #4c1d95);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  margin-bottom: 24px;
-  box-shadow: 0 0 30px var(--accent-glow);
+.hero-badge__indicator {
+  width: 8px;
+  height: 8px;
+  background-color: var(--electric);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--electric), 0 0 20px var(--electric);
+  animation: pulseLight 2s infinite;
+}
+
+@keyframes pulseLight {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
   margin-bottom: 24px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
 }
 
-.text-highlight {
-  background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+.text-kinetic {
+  background: linear-gradient(135deg, var(--white) 0%, var(--electric) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  display: inline-block;
 }
 
 .hero-desc {
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.6;
-  color: var(--text-muted);
-  max-width: 580px;
-  margin-bottom: 40px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 3rem;
 }
 
-.hero-actions {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 50px;
-}
-
-.agency-btn {
-  padding: 12px 28px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1rem;
+.magnetic-btn {
+  padding: 16px 36px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
   cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.primary-btn {
-  background: var(--text-main);
-  color: var(--bg-color);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--white);
+  color: var(--midnight);
   border: none;
-}
-.primary-btn:hover {
-  background: #e5e5e5;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
 }
 
-.secondary-btn {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-.secondary-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.hero-features {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding: 20px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
+  height: 100%;
+  background: var(--electric);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
 }
 
-.feature-item {
+.magnetic-btn:hover {
+  color: var(--midnight);
+  transform: scale(1.05);
+}
+
+.magnetic-btn:hover::before {
+  transform: translateY(0);
+}
+
+.magnetic-btn::after {
+  content: 'INITIATE PROJECT';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 500;
+  justify-content: center;
+  z-index: 2;
 }
 
 /* =========================================
-   SHOWCASE IMAGES (Universal Styles)
+   CONTAINER & SHOWCASE
    ========================================= */
+.agency-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
 .showcase-wrapper {
+  margin-top: -15vh;
+  /* Pulled up into the hero */
+  position: relative;
+  z-index: 10;
   width: 100%;
+}
+
+.showcase-inner {
+  width: 100%;
+  border-radius: 0px;
+  /* Brutalist sharp edges */
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+  aspect-ratio: 16/9;
+}
+
+
+.showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.showcase-overlay-cyber {
+  display: none;
+}
+
+/* =========================================
+   BENTO SERVICES GRID — Compact 3-col
+   ========================================= */
+.bento-services-wrapper {
+  padding: 80px 0 60px;
+}
+
+.services-header {
+  margin-bottom: 40px;
+}
+
+.section-label-cyber {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--electric);
+  margin-bottom: 14px;
+  letter-spacing: 0.2rem;
+}
+
+.section-title-cyber {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0;
+}
+
+.text-neon {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--white);
+}
+
+/* ── 3-column asymmetric grid ──────────────────── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 14px;
+  height: auto;
+}
+
+/* Card base */
+.bento-card {
+  position: relative;
+  background: rgba(12, 13, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(0, 245, 212, 0.35);
+}
+
+/* Column spans — Video spans left col full height rows 1+2 */
+.bento-video {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+/* Web Engineering — center top */
+.bento-web {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Design — right, top */
+.bento-design {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* Text section inside each card */
+.bento-text-section {
+  padding: 22px 24px 16px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Visual section */
+.bento-visual-section {
+  flex: 1;
+  min-height: 150px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.bento-icon {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.bento-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+.bento-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+/* Tag row */
+.bento-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.bento-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* "See More" link */
+.bento-see-more {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.05em;
+  transition: color 0.25s ease;
+}
+
+.bento-see-more:hover {
+  color: var(--electric);
+}
+
+.bento-see-more-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.bento-see-more:hover .bento-see-more-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Corner accent glow per card */
+.bento-glow {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bento-video .bento-glow {
+  background: #00f5d4;
+}
+
+.bento-web .bento-glow {
+  background: #6366f1;
+}
+
+.bento-design .bento-glow {
+  background: #c084fc;
+}
+
+.bento-card:hover .bento-glow {
+  opacity: 0.18;
+}
+
+/* Hover border sweep */
+.bento-border-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 245, 212, 0.5);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.bento-card:hover .bento-border-sweep {
+  opacity: 1;
+}
+
+/* Bottom extra cards (rows 2) — web & design bottom halves */
+.bento-web-b,
+.bento-design-b {
+  grid-row: 2;
+  background: rgba(12, 13, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.bento-web-b {
+  grid-column: 2;
+}
+
+.bento-design-b {
+  grid-column: 3;
+}
+
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+    gap: 16px;
+  }
+
+  .bento-video {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .bento-web {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .bento-design {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .bento-featured {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .bento-branding {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-fullscreen {
+    min-height: auto;
+    height: auto;
+    padding: 120px 0 80px;
+  }
+
+  .showcase-wrapper {
+    margin-top: 0;
+    margin-bottom: 40px;
+  }
+
+  .showcase-inner {
+    aspect-ratio: 4/3;
+    border-radius: 12px;
+  }
+
+  .agency-container {
+    padding: 0 20px;
+  }
+
+  .bento-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bento-video,
+  .bento-web,
+  .bento-design,
+  .bento-featured,
+  .bento-branding {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .bento-visual-section {
+    min-height: 130px;
+  }
+}
+
+/* ============================================
+   INFINITE MENU SECTION — after Expertise/Bento
+   ============================================ */
+.infinite-menu-section {
+  padding: 140px 0 80px;
+  position: relative;
+}
+
+.infinite-menu-header {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  margin-bottom: 20px;
+}
+
+.section-title-cyber {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 4rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 16px 0 20px;
+}
+
+.infinite-menu-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.infinite-menu-canvas-wrapper {
+  width: 100%;
+  height: 700px;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .infinite-menu-section {
+    padding: 80px 0 40px;
+  }
+
+  .infinite-menu-header {
+    padding: 0 20px;
+  }
+
+  .infinite-menu-canvas-wrapper {
+    height: 500px;
+  }
+}
+
+/* ============================================================
+   BENTO CARD LAYOUT — with micro-animation zones
+   ============================================================ */
+
+/* Each card is now split: text top, visual bottom */
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.bento-text-section {
+  padding: 36px 36px 24px;
+  z-index: 2;
+  position: relative;
+}
+
+.bento-visual-section {
+  flex: 1;
+  min-height: 180px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Bento border sweep on hover */
+.bento-border-sweep {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── MICRO: VIDEO ───────────────────────────────────── */
+.video-micro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(0, 245, 212, 0.04) 0%, transparent 70%);
+}
+
+/* Film strip */
+.film-strip {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.film-frame {
+  width: 28px;
+  height: 44px;
+  background: rgba(0, 245, 212, 0.15);
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  border-radius: 2px;
+}
+
+/* Play button */
+.play-btn-pulse {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(0, 245, 212, 0.08);
+  border: 2px solid rgba(0, 245, 212, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.play-icon {
+  font-size: 1.2rem;
+  color: #00f5d4;
+  margin-left: 4px;
+}
+
+/* Waveform */
+.waveform {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  height: 44px;
+}
+
+.wave-bar {
+  width: 4px;
+  height: 100%;
+  background: rgba(0, 245, 212, 0.5);
+  border-radius: 2px;
+  transform-origin: bottom;
+}
+
+/* ── MICRO: WEB ─────────────────────────────────────── */
+.web-micro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+/* Code window */
+.code-window {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.code-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.code-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.code-dots span:nth-child(1) {
+  background: rgba(255, 80, 80, 0.7);
+}
+
+.code-dots span:nth-child(2) {
+  background: rgba(255, 170, 0, 0.7);
+}
+
+.code-dots span:nth-child(3) {
+  background: rgba(0, 220, 100, 0.7);
+}
+
+.code-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.code-line {
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0.8;
+}
+
+/* Tech orbs */
+.tech-orb {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--electric);
+  background: rgba(0, 245, 212, 0.06);
+  border: 1px solid rgba(0, 245, 212, 0.25);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.tech-orb:nth-child(2) {
+  bottom: 18px;
+  right: 24px;
+}
+
+.tech-orb:nth-child(3) {
+  bottom: 52px;
+  right: 70px;
+  color: #c084fc;
+  border-color: rgba(192, 132, 252, 0.3);
+  background: rgba(192, 132, 252, 0.06);
+}
+
+.tech-orb:nth-child(4) {
+  top: 16px;
+  right: 28px;
+}
+
+.tech-orb:nth-child(5) {
+  top: 50px;
+  right: 76px;
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.3);
+  background: rgba(250, 204, 21, 0.06);
+}
+
+/* ── MICRO: DESIGN ─────────────────────────────────── */
+.design-micro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px;
+}
+
+/* Palette */
+.palette-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.palette-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: default;
+}
+
+/* Orbit */
+.design-orbit {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+}
+
+.orbit-node {
+  position: absolute;
+  font-size: 0.7rem;
+  color: var(--electric);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  left: 50%;
+  transform-origin: -28px 0;
+  margin-top: -10px;
+  margin-left: -10px;
+}
+
+.orbit-node:nth-child(1) {
+  transform: rotate(calc(var(--i) * 90deg)) translateX(-38px);
+}
+
+.orbit-node:nth-child(2) {
+  transform: rotate(calc(var(--i) * 90deg)) translateX(-38px);
+}
+
+.orbit-node:nth-child(3) {
+  transform: rotate(calc(var(--i) * 90deg)) translateX(-38px);
+  color: #c084fc;
+}
+
+.orbit-node:nth-child(4) {
+  transform: rotate(calc(var(--i) * 90deg)) translateX(-38px);
+  color: #facc15;
+}
+
+.orbit-center {
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 245, 212, 0.08);
+  border: 2px solid rgba(0, 245, 212, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--electric);
   position: relative;
   z-index: 1;
 }
 
-/* 1. Hero Showcase Positioning */
-.showcase-wrapper--hero {
-  max-width: 1000px;
-  margin-top: 40px;
-  margin-bottom: 120px; /* Big space before Services */
-}
-
-/* 2. Interstitial (Scattered) Showcase Positioning */
-.showcase-section {
-  width: 100%;
-  max-width: 1000px;
-  margin-bottom: 100px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; /* Align title to left for variety */
-}
-
-.showcase-header-small {
-  margin-bottom: 24px;
-  margin-left: 10px;
-}
-.showcase-header-small h3 {
+.design-cursor {
   font-size: 1.5rem;
-  font-weight: 700;
-  margin-top: 8px;
-}
-
-.showcase-wrapper--interstitial {
-  width: 100%;
-  max-width: 1000px;
-}
-
-/* Shared Inner Image Styles */
-.showcase-inner {
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px -20px rgba(120, 50, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  position: relative;
-  background: #111;
-}
-
-.showcase-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: saturate(1.1);
-}
-
-.showcase-overlay {
+  color: var(--electric);
+  font-family: monospace;
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 30%;
-  background: linear-gradient(to bottom, transparent 0%, var(--bg-color) 100%);
-  pointer-events: none;
+  bottom: 18px;
+  right: 28px;
 }
 
-/* =========================================
-   SERVICES STYLES
-   ========================================= */
-.services-wrapper {
+/* ── Shared bento micro wrapper ─────────────────────── */
+.bento-micro {
   width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .bento-text-section {
+    padding: 20px 20px 12px;
+  }
+
+  .bento-visual-section {
+    min-height: 120px;
+  }
+
+  .film-strip {
+    display: none;
+  }
+
+  .tech-orb {
+    display: none;
+  }
+}
+
+/* ============================================================
+   FEATURED CARD — center row 2
+   ============================================================ */
+.bento-featured {
+  grid-column: 2;
+  grid-row: 2;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(0, 245, 212, 0.06) 100%);
+  border-color: rgba(99, 102, 241, 0.25);
+  min-height: 200px;
+}
+
+.featured-inner {
+  position: relative;
+  z-index: 2;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-bottom: 120px;
+  height: 100%;
+  justify-content: flex-end;
 }
 
-.services-header {
-  text-align: center;
-  max-width: 600px;
-  margin-bottom: 60px;
+.featured-glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.55) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.section-label {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-color);
+.featured-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: #a5b4fc;
   margin-bottom: 12px;
 }
 
-.section-title {
-  font-size: clamp(2rem, 5vw, 3rem);
+.featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
   font-weight: 700;
-  margin-bottom: 16px;
-  line-height: 1.2;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
 }
 
-.section-subtitle {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+.featured-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.5;
+  margin-bottom: 20px;
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-  width: 100%;
+.featured-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #a5b4fc;
+  text-decoration: none;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  padding: 8px 16px;
+  border-radius: 6px;
+  width: fit-content;
+  transition: all 0.3s ease;
 }
 
-.service-card {
-  position: relative;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 24px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.featured-cta:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.7);
+  color: #fff;
 }
 
-.service-card:hover {
-  border-color: rgba(120, 50, 255, 0.4);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+/* ============================================================
+   BRANDING CARD — right row 2
+   ============================================================ */
+.bento-branding {
+  grid-column: 3;
+  grid-row: 2;
 }
 
-.service-icon-box {
-  width: 50px;
-  height: 50px;
-  background: rgba(120, 50, 255, 0.1);
-  border-radius: 12px;
+.branding-visual {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-color);
-  margin-bottom: 20px;
-  transition: transform 0.3s ease;
-}
-.service-icon-box svg { width: 24px; height: 24px; }
-.service-card:hover .service-icon-box {
-  background: var(--accent-color);
-  color: white;
-  transform: scale(1.1);
+  gap: 10px;
+  padding: 16px;
 }
 
-.service-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; }
-.service-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
-
-.service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.service-tag {
-  font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 100px;
-  background: rgba(255, 255, 255, 0.05); color: var(--text-muted);
-  border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.3s ease;
-}
-.service-card:hover .service-tag {
-  background: rgba(120, 50, 255, 0.1); color: #fff; border-color: rgba(120, 50, 255, 0.2);
+.brand-swatch-card {
+  width: 44px;
+  height: 56px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
-.card-glow {
-  position: absolute; top: 0; right: 0; width: 100%; height: 100%;
-  background: radial-gradient(circle at top right, rgba(120, 50, 255, 0.15), transparent 60%);
-  opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
-}
-.service-card:hover .card-glow { opacity: 1; }
-
-/* =========================================
-   FOOTER CTA
-   ========================================= */
-.services-footer {
-  margin-top: 60px;
-  text-align: center;
-  color: var(--text-muted);
+/* Tighten visual zones for compact cards */
+.bento-video .bento-visual-section {
+  min-height: 200px;
 }
 
-.footer-link {
-  background: none; border: none; font-size: 1.1rem; font-weight: 600;
-  color: var(--text-main); cursor: pointer;
-  border-bottom: 1px solid var(--accent-color); padding-bottom: 2px;
-  margin-left: 8px; transition: all 0.3s ease;
-}
-.footer-link:hover { color: var(--accent-color); padding-bottom: 4px; }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-actions { flex-direction: column; width: 100%; }
-  .agency-btn { width: 100%; }
-  .hero-features { flex-direction: column; gap: 16px; align-items: flex-start; }
-  .services-grid { grid-template-columns: 1fr; }
-  
-  /* Reset interstitial wrapper margins for mobile */
-  .showcase-section { align-items: center; margin-bottom: 60px; }
-  .showcase-header-small { margin-left: 0; text-align: center; }
+.bento-web .bento-visual-section {
+  min-height: 130px;
 }
 
-
-/* 1. Set up the wrapper to handle depth */
-.showcase-wrapper--hero {
-  position: relative;
-  /* We use z-index to ensure the image sits ON TOP of the glow we are about to create */
-  z-index: 10; 
-  /* 'isolate' ensures the z-index -1 calculation stays relative to this container, 
-     not the whole page background */
-  isolation: isolate; 
-}
-
-/* 2. The "Torch" Backlight Effect */
-.showcase-wrapper--hero::before {
-  content: '';
-  position: absolute;
-  
-  /* Position: Centered, starting slightly above the image */
-  top: -120px; 
-  left: 50%;
-  transform: translateX(-50%);
-  
-  /* Shape: A distinct beam that is wider than the image */
-  width: 120%; 
-  height: 600px; /* Long throw for the light */
-  
-  /* The Gradient: 
-     - Starts distinct and bright (purple/white mix) at the top
-     - Fades into the dark background 
-  */
-  background: conic-gradient(
-    from 180deg at 50% 0%, 
-    transparent 140deg,          /* Left cutoff */
-    rgba(120, 50, 255, 0.2) 160deg, /* Outer purple edge */
-    rgba(180, 150, 255, 0.6) 180deg, /* Bright center beam */
-    rgba(120, 50, 255, 0.2) 200deg, /* Outer purple edge */
-    transparent 220deg           /* Right cutoff */
-  );
-
-  /* Blur: Softens the conic gradient so it looks like light, not a shape */
-  filter: blur(50px);
-  
-  /* Layering: Push it BEHIND the image */
-  z-index: -1;
-  
-  /* Opacity: Adjust this to make the light stronger (1) or subtler (0.5) */
-  opacity: 0.8;
-  pointer-events: none;
-}
-
-/* 3. (Optional) Ambient Glow for extra "atmosphere" around the top */
-.showcase-wrapper--hero::after {
-  content: '';
-  position: absolute;
-  top: -50px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  height: 300px;
-  
-  /* A soft, round radial glow to support the beam */
-  background: radial-gradient(
-    ellipse at top,
-    rgba(100, 50, 255, 0.4) 0%,
-    transparent 70%
-  );
-  
-  filter: blur(60px);
-  z-index: -2; /* Behind the beam */
-  pointer-events: none;
+.bento-design .bento-visual-section {
+  min-height: 130px;
 }
